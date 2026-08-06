@@ -1,0 +1,11 @@
+# Data
+Simulations/
+*.png
+*.pdf
+
+# TensorBoard
+**/runs*/
+
+# Python
+__pycache__/
+env/

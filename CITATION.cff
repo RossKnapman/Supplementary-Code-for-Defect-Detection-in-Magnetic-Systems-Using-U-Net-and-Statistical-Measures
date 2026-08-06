@@ -1,0 +1,99 @@
+cff-version: 1.2.0
+title: >-
+  Supplementary Code for Defect Detection in Magnetic
+  Systems Using U-Net and Statistical Measures
+message: >-
+  If you use this software, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Ross
+    family-names: Knapman
+    email: ross.knapman@uni-due.de
+    affiliation: University of Duisburg-Essen
+    orcid: 'https://orcid.org/0000-0002-7915-5093'
+  - given-names: Atreya
+    family-names: Majumdar
+    orcid: 'https://orcid.org/0000-0002-6547-2231'
+    affiliation: University of Duisburg-Essen
+    email: atreya.majumdar@uni-due.de
+  - given-names: Nasim
+    family-names: Bazazzadeh
+    orcid: 'https://orcid.org/0000-0002-2436-4680'
+    affiliation: Massachusetts General Hospital
+  - given-names: Kübra
+    family-names: Kalkan
+    email: kuebra.kalkan@uni-due.de
+    affiliation: University of Duisburg-Essen
+    orcid: 'https://orcid.org/0000-0002-0997-4739'
+  - given-names: Katharina
+    family-names: Ollefs
+    email: katharina.ollefs@kip.uni-heidelberg.de
+    affiliation: Kirchhoff Institute for Physics
+    orcid: 'https://orcid.org/0000-0002-2301-4670'
+  - given-names: Oliver
+    family-names: Gutfleisch
+    email: oliver.gutfleisch@tu-darmstadt.de
+    affiliation: Technical University of Darmstadt
+    orcid: 'https://orcid.org/0000-0001-8021-3839'
+  - given-names: Karin
+    family-names: Everschor-Sitte
+    email: karin.everschor-sitte@uni-due.de
+    affiliation: University of Duisburg-Essen
+    orcid: 'https://orcid.org/0000-0001-8767-6633'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21809288
+    description: Concept DOI
+repository-code: >-
+  https://git.uni-due.de/twist-external/supplementary-code-for-defect-detection-in-magnetic-systems-using-u-net-and-statistical-measures
+abstract: >-
+  This software archive contains the supplementary code for
+  the manuscript “Defect detection in magnetic systems using
+  U-Net and statistical measures” published in APS Open
+  Science. The code generates synthetic finite-temperature
+  micromagnetic data with randomly placed material
+  inhomogeneities, computes temporal statistical measures,
+  trains U-Net segmentation models, and produces the
+  manuscript and supporting figures. Full reruns generate
+  new stochastic realizations of the numerical experiment
+  and are therefore not expected to reproduce the accepted
+  manuscript figures pixel-for-pixel.
+keywords:
+  - micromagnetics
+  - MuMax3
+  - magnetic materials
+  - defect detection
+  - CNN
+  - U-Net
+  - semantic segmentation
+  - machine learning
+  - magnetization dynamics
+license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Defect detection in magnetic systems using U-net
+    and statistical measures
+  authors:
+    - given-names: Ross
+      family-names: Knapman
+    - given-names: Atreya
+      family-names: Majumdar
+    - given-names: Nasim
+      family-names: Bazazzadeh
+    - given-names: Kübra
+      family-names: Kalkan
+    - given-names: Katharina
+      family-names: Ollefs
+    - given-names: Oliver
+      family-names: Gutfleisch
+    - given-names: Karin
+      family-names: Everschor-Sitte
+  journal: APS Open Science
+  publisher:
+    name: American Physical Society
+  year: 2026
+  month: 7
+  doi: "10.1103/czsp-gnmy"
+  url: "https://link.aps.org/doi/10.1103/czsp-gnmy"

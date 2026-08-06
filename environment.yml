@@ -1,0 +1,20 @@
+name: automated-defect-detection
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - matplotlib
+  - seaborn
+  - scikit-image
+  - tqdm
+  - pillow
+  - tensorboard
+  - discretisedfield
+  - pytorch
+  - pytorch-cuda=12.1
+  - pip
+  - pip:
+      - torchmetrics

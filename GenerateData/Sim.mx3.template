@@ -1,0 +1,82 @@
+//////////////
+// Geometry //
+//////////////
+
+SetGridSize({{ GridSize }}, {{ GridSize }}, 1)
+SetCellSize({{ CellSizeXY }}, {{ CellSizeXY }}, {{ CellSizeZ }})
+
+
+////////////////
+// Energetics //
+////////////////
+
+A := {{ ExchangeStiffness }}
+K := {{ AnisotropyStrength }}
+
+Aex = A
+Msat = {{ SaturationMagnetisation }}
+Ku1 = K
+AnisU = Vector(1, 0, 0)
+
+//////////////
+// Dynamics //
+//////////////
+
+Alpha = {{ GilbertDamping }}
+Temp = {{ Temperature }}
+
+
+////////////////////////////////
+// Randomly Placed Impurities //
+////////////////////////////////
+
+randSeed(12345)
+
+{{ ImpuritiesBlock }}
+
+// Random orientation of grain easy axis centred around 90 degrees
+mean  := 0.
+sigma := 20.0 * pi / 180.0
+randomAngle1 := mean + sigma * randNorm()
+randomAngle2 := mean + sigma * randNorm()
+randomAngle3 := mean + sigma * randNorm()
+randomAngle4 := mean + sigma * randNorm()
+AnisU.SetRegion(1, Vector(cos(randomAngle1), sin(randomAngle1), 0))
+AnisU.SetRegion(2, Vector(cos(randomAngle2), sin(randomAngle2), 0))
+AnisU.SetRegion(3, Vector(cos(randomAngle3), sin(randomAngle3), 0))
+AnisU.SetRegion(4, Vector(cos(randomAngle4), sin(randomAngle4), 0))
+
+// Random exchange stiffness roughly double and half background, with some randomness
+Aex.SetRegion(1, 1.2*A)
+Aex.SetRegion(2, 0.8*A)
+Aex.SetRegion(3, 1.2*A)
+Aex.SetRegion(4, 0.8*A)
+
+// And same for anisotropy strength
+Ku1.SetRegion(1, 1.2*K)
+Ku1.SetRegion(2, 0.8*K)
+Ku1.SetRegion(3, 1.2*K)
+Ku1.SetRegion(4, 0.8*K)
+
+
+///////////////////////////
+// Initialise Simulation //
+///////////////////////////
+
+m = Uniform(1, 0, 0)
+
+// Remove edge charges
+ext_rmSurfaceCharge(0, 1, 1)
+
+Save(Regions)
+Snapshot(Aex)
+Snapshot(Ku1)
+Snapshot(AnisU)
+
+
+////////////////////
+// Run Simulation //
+////////////////////
+
+AutoSave(m, {{ SaveInterval }})
+Run({{ RunTime }})
